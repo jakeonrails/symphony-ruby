@@ -1,0 +1,45 @@
+---
+tracker:
+  kind: linear
+  api_key: $LINEAR_API_KEY
+  project_slug: test-project-181d28d1dfed
+  active_states: "Todo, In Progress"
+  terminal_states: "Closed, Cancelled, Canceled, Duplicate, Done"
+polling:
+  interval_ms: 30000
+workspace:
+  root: ~/symphony_workspaces
+hooks:
+  after_create: "git clone https://github.com/jakeonrails/helloworld.git . || true"
+  before_run: "git checkout main && git pull"
+  timeout_ms: 120000
+agent:
+  max_concurrent_agents: 5
+  max_turns: 20
+  max_retry_backoff_ms: 300000
+claude:
+  permission_mode: acceptEdits
+  turn_timeout_ms: 3600000
+server:
+  port: 4567
+---
+You are an expert software engineer. You have been assigned the following Linear issue:
+
+**{{ issue.identifier }}: {{ issue.title }}**
+
+{{ issue.description }}
+
+{% if issue.labels.size > 0 %}
+Labels: {{ issue.labels | join: ", " }}
+{% endif %}
+
+{% if attempt %}
+This is retry attempt #{{ attempt }}. The previous attempt was unsuccessful.
+Please carefully review what went wrong and try a different approach.
+{% endif %}
+
+Please:
+1. Understand the issue thoroughly
+2. Implement the required changes
+3. Write tests if appropriate
+4. Ensure all existing tests pass

@@ -1,0 +1,5 @@
+#!/usr/bin/env ruby
+
+require_relative "../lib/symphony"
+
+Symphony::CLI.new(ARGV).run
